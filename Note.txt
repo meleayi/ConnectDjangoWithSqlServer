@@ -1,0 +1,23 @@
+step 1.
+
+1. python -m venv venv  ====== create the enviroment variable
+2.  venv/Scripts/activate  ====which is used to activate the venv
+3. pip install django  === install django
+4. pip install mssql-django === install mysql
+5.  django-admin startproject backend === create the project with the name backend
+6. set up the sql server database ==== assume we create the database webapp
+7.  open the project and then edit the database
+                            DATABASES = {
+                                        'default': {
+                                            'ENGINE': 'mssql',
+                                            'NAME': 'djangotest0',
+                                            'HOST': 'DESKTOP-EL2OM3V',  # Add default SQL Server port
+                                            'OPTIONS': {
+                                                'driver': 'ODBC Driver 17 for SQL Server',
+                                                'Trusted_Connection': 'yes',
+                                            },
+                                        }
+                                    }
+8. python manage.py makemigrations === create migrations
+9. python manage.py migrate     ==== migrate into the database
+10. python manage.py runserver  ==== which is used to run the project
